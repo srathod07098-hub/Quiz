@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Science Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5fff5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-top: 5px solid green;
+        }
+
+        h2 {
+            text-align: center;
+            color: green;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .option {
+            background: #e8fbe8;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #c8f0c8;
+        }
+
+        .correct {
+            background: green;
+            color: white;
+        }
+
+        .wrong {
+            background: red;
+            color: white;
+        }
+
+        .score {
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 8px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Science Quiz</h2>
+    <div class="question" id="question"></div>
+
+    <div class="option" onclick="checkAnswer(0)" id="opt0"></div>
+    <div class="option" onclick="checkAnswer(1)" id="opt1"></div>
+    <div class="option" onclick="checkAnswer(2)" id="opt2"></div>
+    <div class="option" onclick="checkAnswer(3)" id="opt3"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <div class="score" id="score">Score: 0</div>
+</div>
+
+<script>
+    const quiz = [
+        {
+            q: "Which planet is known as the Red Planet?",
+            options: ["Earth", "Mars", "Jupiter", "Venus"],
+            answer: 1
+        },
+        {
+            q: "What gas do plants use for photosynthesis?",
+            options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+            answer: 2
+        },
+        {
+            q: "Which organ pumps blood in the body?",
+            options: ["Lungs", "Brain", "Heart", "Kidney"],
+            answer: 2
+        },
+        {
+            q: "What is the boiling point of water?",
+            options: ["50°C", "100°C", "150°C", "200°C"],
+            answer: 1
+        },
+        {
+            q: "Which vitamin is obtained from sunlight?",
+            options: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"],
+            answer: 3
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerText = quiz[current].q;
+        for (let i = 0; i < 4; i++) {
+            let opt = document.getElementById("opt" + i);
+            opt.innerText = quiz[current].options[i];
+            opt.className = "option";
+        }
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quiz[current].answer) {
+            document.getElementById("opt" + selected).classList.add("correct");
+            score++;
+        } else {
+            document.getElementById("opt" + selected).classList.add("wrong");
+            document.getElementById("opt" + quiz[current].answer).classList.add("correct");
+        }
+        document.getElementById("score").innerText = "Score: " + score;
+    }
+
+    function nextQuestion() {
+        current++;
+        if (current < quiz.length) {
+            loadQuestion();
+        } else {
+            alert("Quiz Finished! Your Score: " + score);
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
